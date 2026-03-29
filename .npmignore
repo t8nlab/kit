@@ -1,0 +1,22 @@
+# NPM Ignore file
+# The package is mainly controlled by the `files` field in package.json.
+# These rules are a safe fallback for local packing and future changes.
+
+# Exclude the test workspace by default
+test/*
+
+# Keep only the source example app if test files are ever considered for packing
+!test/app/
+!test/app/**
+
+example-server/
+.env
+.github/
+.vscode/
+.gitignore
+CHANGELOG.md
+
+# Build artifacts (if any)
+dist/
+node_modules/
+.npm-cache/

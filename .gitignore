@@ -1,0 +1,25 @@
+# Standard TitanPL Extension gitignore
+node_modules/
+dist/
+.env
+.npm-cache/
+
+# Test workspace: keep source files, ignore generated/local-only files
+test/node_modules/
+test/dist/
+test/.titan/
+test/.env
+test/package-lock.json
+
+# Nested git repo inside test workspace
+test/.git/
+
+# Test apps / environments used by developers
+example-server/
+temp-titan/
+
+# Logs and system files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

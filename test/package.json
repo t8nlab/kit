@@ -1,0 +1,37 @@
+{
+  "name": "test",
+  "description": "A Titan Planet server (TypeScript)",
+  "type": "module",
+  "titan": {
+    "template": "ts"
+  },
+  "dependencies": {
+    "@t8n/iauth": "^1.2.4",
+    "@t8n/kit": "file:..",
+    "@titanpl/cli": "7.0.1",
+    "@titanpl/core": "7.0.0",
+    "@titanpl/native": "7.0.1",
+    "@titanpl/node": "latest",
+    "@titanpl/packet": "7.0.1",
+    "@titanpl/route": "7.0.1",
+    "typescript": "^5.0.0"
+  },
+  "optionalDependencies": {
+    "@titanpl/engine-linux-arm64": "2.0.5",
+    "@titanpl/engine-linux-x64": "7.0.1",
+    "@titanpl/engine-win32-x64": "7.0.1"
+  },
+  "scripts": {
+    "build": "titan build",
+    "dev": "titan dev",
+    "start": "titan start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.54.0",
+    "eslint": "^9.39.2",
+    "eslint-plugin-titanpl": "latest"
+  },
+  "version": "7.0.1"
+}
