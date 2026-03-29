@@ -257,7 +257,7 @@ class UsersController {
 
 ## Real Example
 
-Based on `test/app/controllers/user.ts`](), this controller:
+Based on `test/app/controllers/user.ts`](https://github.com/t8nlab/kit/blob/main/test/app/controllers/user.ts), this controller:
 
 ```ts
 import { Controller, Post } from "@t8n/kit";
@@ -271,14 +271,14 @@ class UserController {
 }
 ```
 
-produces this route entry in [`test/app/app.ts`]():
+produces this route entry in [`test/app/app.ts`](https://github.com/t8nlab/kit/blob/main/test/app/app.ts):
 
 ```ts
 t.post("/user/login").action("login");
 ```
 
 The action implementation can then call the controller method, like in
-[`test/app/actions/login.ts`]():
+[`test/app/actions/login.ts`](https://github.com/t8nlab/kit/blob/main/test/app/actions/login.ts):
 
 ```ts
 import { defineAction } from "@titanpl/native";
@@ -290,8 +290,8 @@ export default defineAction((req) => {
 });
 ```
 
-Also note [`test/app/actions/getuser.ts`]() imports the controller file so route
-decorators can run:
+Also note just imports the controller file so route
+decorators can run `multi time import never make bugs`:
 
 ```ts
 import "app/controllers/user";
@@ -308,23 +308,6 @@ For the current release, this pattern works best:
 5. Let `@t8n/kit` write the route entries there.
 
 ## API Reference
-
-### Main exports
-
-```ts
-import {
-  Controller,
-  Delete,
-  Get,
-  http,
-  joinPath,
-  normalizePath,
-  Post,
-  Put,
-  removeRoute,
-  writeRoute,
-} from "@t8n/kit";
-```
 
 ### `Controller`
 
@@ -369,8 +352,6 @@ writeRoute({
 ## Notes And Limitations
 
 - Only route decorators are implemented right now.
-- This package writes routes into `app/app.ts`.
-- Your app should already include `@titanpl/route`.
 - Decorators run when the file is imported.
 - Route generation is intended for development/build flow, not post-build
   production mutation.
