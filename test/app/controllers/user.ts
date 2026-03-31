@@ -1,4 +1,4 @@
-import { Controller, Post } from "@t8n/kit";
+import { Controller, Get, Post } from "@t8n/kit";
 import { jwt } from "@titanpl/native";
 
 type User = {

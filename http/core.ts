@@ -32,8 +32,32 @@ const routeMeta: RouteDefinition[] = [];
 export const controllerPathKey = Symbol.for("@t8n/kit/controller-path");
 export const routeMetaKey = Symbol.for("@t8n/kit/route-meta");
 
+
+
 let built = false;
-let scheduled = false;
+
+/**
+ * Hooks into the Titan runtime's start function to ensure route building
+ * happens once at the last possible moment of script evaluation.
+ */
+function hookStart(): void {
+  const g = globalThis as any;
+  const runtime = g.t || (g.Titan && g.Titan.Runtime);
+  if (!runtime) return;
+
+  if (runtime.start && !runtime.start.__t8n_kit_hooked) {
+    const original = runtime.start;
+    const wrapper = function (this: any, ...args: any[]) {
+      buildRoutes();
+      return original.apply(this, args);
+    };
+    wrapper.__t8n_kit_hooked = true;
+    runtime.start = wrapper;
+  }
+}
+
+// Initial hook attempt
+hookStart();
 
 function getControllerPath(target: object): string {
   const ownPath = (target as { [controllerPathKey]?: string })[controllerPathKey];
@@ -87,31 +111,14 @@ function getControllerPath(target: object): string {
 }
 
 function enqueueBuild(task: () => void): void {
-  if (typeof queueMicrotask === "function") {
-    queueMicrotask(task);
-    return;
-  }
-
-  if (typeof Promise === "function") {
-    Promise.resolve().then(task);
-    return;
-  }
-
-  if (typeof globalThis.setTimeout === "function") {
-    globalThis.setTimeout(task, 0);
-    return;
-  }
-
   task();
 }
 
 function scheduleBuild(): void {
-  if (scheduled) return;
-  scheduled = true;
-
-  enqueueBuild(() => {
-    buildRoutes();
-  });
+  hookStart();
+  // We no longer call buildRoutes() immediately here because it causes
+  // loops with the watcher as each decorator triggers a change.
+  // Instead, it's called by the t.start hook or manually.
 }
 
 function resolveDecoratorArgs(
@@ -211,10 +218,4 @@ export const http = {
   controllerMap,
   routeMeta,
   createMethodDecorator,
-  get built() {
-    return built;
-  },
-  get scheduled() {
-    return scheduled;
-  },
 };

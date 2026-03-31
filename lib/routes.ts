@@ -91,14 +91,16 @@ function appendRoute(code: string, line: string): string {
 }
 
 function writeIfChanged(nextCode: string, previousCode: string): void {
-  const normalizedNext = nextCode.replace(/\r\n/g, "\n");
-  const normalizedPrevious = previousCode.replace(/\r\n/g, "\n");
+  const normalizedNext = nextCode.replace(/\r\n/g, "\n").trim();
+  const normalizedPrevious = previousCode.replace(/\r\n/g, "\n").trim();
 
   if (normalizedNext === normalizedPrevious) {
     return;
   }
 
-  fs.writeFile(APP_FILE, nextCode);
+  // Ensure consistent file ending
+  const finalCode = normalizedNext + "\n";
+  fs.writeFile(APP_FILE, finalCode);
 }
 
 function buildRouteLine({
