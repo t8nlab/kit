@@ -1,4 +1,4 @@
-import type { RouteType } from "../lib";
+import type { RouteType } from "../lib/index";
 
 export interface RouteDefinition {
   target: object;

@@ -1,6 +1,6 @@
 {
   "name": "@t8n/kit",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "The standard decorator extension for TitanPL",
   "type": "module",
   "module": "index.js",

@@ -1,4 +1,4 @@
-import { joinPath, type RouteType, writeRoute } from "../lib";
+import { joinPath, type RouteType, writeRoute } from "../lib/index";
 
 export interface RouteDefinition {
   target: object;

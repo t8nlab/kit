@@ -1,4 +1,4 @@
-import { joinPath, normalizePath, writeRoute, type RouteType } from "../lib";
+import { joinPath, normalizePath, writeRoute, type RouteType } from "../lib/index";
 import { controllerPathKey, http, routeMetaKey } from "./core";
 
 type MethodRouteMeta = {
