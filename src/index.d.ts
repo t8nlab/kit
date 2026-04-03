@@ -1,15 +1,7 @@
-import type {
-  MethodDecoratorFactory,
-  RouteDefinition,
-} from "./http/index";
+import type { MethodDecoratorFactory, RouteDefinition } from "./http/index";
 import { http } from "./http/index";
 import type { RouteType, WriteRouteOptions } from "./lib/index";
-import {
-  joinPath,
-  normalizePath,
-  removeRoute,
-  writeRoute,
-} from "./lib/index";
+import { joinPath, normalizePath, removeRoute, writeRoute } from "./lib/index";
 
 /**
  * `@t8n/kit` provides decorator helpers for building TitanPl route files from
@@ -67,7 +59,12 @@ import {
  * - Use `"reply"` with the reply value as the third argument.
  */
 
-export type { MethodDecoratorFactory, RouteDefinition, RouteType, WriteRouteOptions };
+export type {
+  MethodDecoratorFactory,
+  RouteDefinition,
+  RouteType,
+  WriteRouteOptions,
+};
 
 /**
  * Internal runtime state used by the decorator system.

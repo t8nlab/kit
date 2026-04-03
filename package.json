@@ -1,48 +1,16 @@
 {
   "name": "@t8n/kit",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "The standard decorator extension for TitanPL",
   "type": "module",
-  "main": "index.js",
   "module": "index.js",
-  "types": "index.d.ts",
-  "typings": "index.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./index.d.ts",
-      "import": "./index.js",
-      "default": "./index.js"
-    },
-    "./http": {
-      "types": "./http/index.d.ts",
-      "import": "./http/index.ts",
-      "default": "./http/index.ts"
-    },
-    "./lib": {
-      "types": "./lib/index.d.ts",
-      "import": "./lib/index.ts",
-      "default": "./lib/index.ts"
-    }
+    ".": "./dist/index.js",
+    "./http": "./dist/http/index.js",
+    "./lib": "./dist/lib/index.js"
   },
-  "typesVersions": {
-    "*": {
-      "http": [
-        "http/index.d.ts"
-      ],
-      "lib": [
-        "lib/index.d.ts"
-      ]
-    }
-  },
-  "files": [
-    "index.js",
-    "index.d.ts",
-    "http/",
-    "lib/",
-    "titan.json",
-    "utils/",
-    "README.md"
-  ],
   "keywords": [
     "titanpl",
     "titan",
@@ -60,7 +28,8 @@
   },
   "homepage": "https://github.com/t8nlab/kit#readme",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc"
   },
   "dependencies": {
     "@titanpl/core": "latest",
@@ -68,6 +37,7 @@
     "@titanpl/node": "latest"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6"
+    "@types/bcryptjs": "^2.4.6",
+    "typescript": "^6.0.2"
   }
 }
